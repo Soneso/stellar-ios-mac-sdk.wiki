@@ -1,7 +1,6 @@
-# Welcome to the Soneso Swift Stellar SDK for iOS and macOS 
+# Overview
 
-(stellar-ios-mac-sdk)
-***
+
 The Swift Stellar SDK by Soneso facilitates integration with the Stellar Horizon API server and submission of Stellar transactions from your iOS or macOS app. It has two main uses: querying Horizon and building, signing, and submitting transactions to the Stellar network.
 
 
