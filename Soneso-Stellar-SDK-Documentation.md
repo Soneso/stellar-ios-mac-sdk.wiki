@@ -1,4 +1,4 @@
-# Welecome to the Soneso Swift Stellar SDK for iOS and macOS 
+# Welcome to the Soneso Swift Stellar SDK for iOS and macOS 
 
 (stellar-ios-mac-sdk)
 ***
