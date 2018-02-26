@@ -12,6 +12,29 @@ The StellarSDK class provides access to the SDK services. Each service represent
 
 First, the StellarSDK class has to be initialized. The constructor accepts a Horizon URL as a parameter. If the StellarSDK class is initialized without a specific Horizon URL it will connect to the testnet instance of Horizon provided by Stellar.org.
 
+```swift
+
+let sdk = StellarSDK()
+
+sdk.accounts.getAccountDetails(accountId: "GAWE7LGEFNRN3QZL5ILVLYKKKGGVYCXXDCIBUJ3RVOC2ZWW6WLGK76TJ") { (response) -> (Void) in
+    switch response {
+        case .success(let accountResponse):
+            print("Account ID: \(accountResponse.accountId)")
+            print("Account Sequence: \(accountResponse.sequenceNumber)")
+            for balance in accountResponse.balances {
+                if balance.assetType == AssetTypeAsString.NATIVE {
+                    print("Account balance: \(balance.balance) XLM")
+                } else {
+                    print("Account balance: \(balance.balance) \(balance.assetCode!) of issuer: \(balance.assetIssuer!)")
+                }
+            }
+        case .failure(let error):
+            print(error.localizedDescription)
+        }
+    }
+}
+ 
+```
 ## Building requests
 
 You can use the Transaction class to create the requests to send to Horizon. 
